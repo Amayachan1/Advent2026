@@ -36,9 +36,9 @@ result = 0
 
 # Iterate over all square sizes
 for square_size in range(1, max_square_size):
-  for left_top_corner_y in range(y_dimension-square_size):
-    for left_top_corner_x in range(x_dimension-square_size):
-      if (left_top_corner_x, left_top_corner_y) in map_coordinates_list and (left_top_corner_x+square_size, left_top_corner_y) in map_coordinates_list and (left_top_corner_x+square_size, left_top_corner_y+square_size) in map_coordinates_list and (left_top_corner_x, left_top_corner_y+square_size) in map_coordinates_list:
+  for left_corner_tree in map_coordinates_list:
+      left_top_corner_x, left_top_corner_y = left_corner_tree
+      if (left_top_corner_x+square_size, left_top_corner_y) in map_coordinates_list and (left_top_corner_x+square_size, left_top_corner_y+square_size) in map_coordinates_list and (left_top_corner_x, left_top_corner_y+square_size) in map_coordinates_list:
         result += 1 
 
 print(f"Part 1 result is {result}")
